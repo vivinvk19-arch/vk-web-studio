@@ -94,7 +94,66 @@ h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-bac
 .big{width:clamp(150px,45vw,260px);height:auto;filter:drop-shadow(0 0 30px var(--a))}.fm{width:64px;height:64px;margin-bottom:8px}.ftag{color:var(--ink);font:600 16px Sora,sans-serif}
 .ico{font-size:26px;color:var(--a);margin-bottom:12px}
 </style>
-<section id="home"><div class="tag">Pollachi, Coimbatore · Serving all of India</div><h1>Website Development <span>in Pollachi</span></h1><p>We build portfolios, business websites and online stores for clients across India. Explore our work and prices, then tell us what you need.</p><div class="row"><a class="btn main" href="https://wa.me/918220314886?text=Hi%20VK%20Web%20Studio%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="#work">See our work</a></div></section>
+<style>
+@media(max-width:850px){body:has(#home) #cb{right:6px;padding:7px 10px;font-size:12px}#showcase #quote{padding-right:12px;padding-left:12px}}#home{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;text-align:left;padding:130px 0 115px;position:relative}
+#home:before{content:"";position:absolute;inset:0 -6%;background:radial-gradient(ellipse,#050608e8 15%,#05060899 56%,transparent 73%);pointer-events:none}
+#home>div{position:relative;min-width:0}
+#home h1{font-size:clamp(40px,5.2vw,66px);letter-spacing:-.055em;line-height:1.06;margin:18px 0}
+#home h1 span{display:block}
+#home .tag{font-size:11px;letter-spacing:.13em;font-weight:700}
+#home p{max-width:440px;margin:0 0 24px;line-height:1.6}
+#home .row{justify-content:flex-start;align-items:center}
+#home .btn{padding:14px 19px}
+#home .main{background:var(--a)}
+#home .more{font-size:14px;padding:10px 5px}
+#showcase{border-radius:23px;background:#0c1018f7;border:1px solid #ffffff25;box-shadow:0 30px 80px #0009,0 0 65px color-mix(in srgb,var(--b) 18%,transparent);padding:16px}
+#choices{display:flex;gap:4px;margin-bottom:15px}
+#choices button{flex:1;cursor:pointer;border:none;font:600 13px system-ui;background:none;color:#bcc7d6;padding:10px 0;border-radius:20px}
+#choices [aria-pressed=true]{background:#ffffff14;color:var(--a)}
+#sample{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1.72;container-type:inline-size;background:var(--paper);color:var(--type);font-family:Georgia,serif}
+#sample strong,#sample small,#sample em{position:absolute;left:7%;z-index:1}
+#sample small{top:10%;font:700 2.5cqw system-ui;letter-spacing:.16em}
+#sample strong{top:27%;font-size:9cqw;line-height:.95;letter-spacing:-.055em;white-space:pre-line}
+#sample em{bottom:10%;background:var(--type);color:var(--paper);font:600 2.4cqw system-ui;border-radius:30px;padding:1.5% 4%}
+#sample svg{position:absolute;width:54%;right:-2%;top:4%;filter:drop-shadow(1cqw 3cqw 2cqw #0004)}
+#sample svg[hidden]{display:none}
+#deal{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 15px;gap:6px;font-size:14px}
+#deal b{font-size:23px;letter-spacing:-.04em}
+#deal small{display:block;color:#afbac7;font-size:12px}
+#quote{display:block;text-align:center}
+#home .fine{font-size:12px;text-align:center;margin:10px auto 0;color:#bec8d5}
+@media(max-width:850px){#home{display:flex;gap:25px;text-align:center;padding:100px 0 125px}#home h1{font-size:clamp(32px,10vw,61px);margin:12px auto}#home .row{justify-content:center}#home p{margin:0 auto 14px;font-size:15px}#showcase{width:min(100%,460px);padding:12px}#home .tag{letter-spacing:.06em}#home .btn{font-size:14px;padding:12px 16px}#deal{margin:12px 2px}#choices{margin-bottom:10px}}
+</style>
+<section id="home"><div><h1><small class="tag" style="display:block">Website development in Pollachi</small>From Ideas to <span>Digital Experiences.</span></h1><p>Show your work, take bookings or sell online. Pick a website style to see a sample and its starting price.</p><div class="row"><a class="btn main" href="#showcase">Choose my website ↓</a><a class="more" href="#work">See our work ↗</a></div></div>
+<div id="showcase" style="scroll-margin-top:100px"><div id="choices" role="group" aria-label="Website samples"><button aria-pressed="true">Café</button><button aria-pressed="false">Portfolio</button><button aria-pressed="false">Store</button></div>
+<div id="sample" aria-hidden="true" style="--paper:#f8e4bc;--type:#572718"><small>BEAN &amp; BLOOM</small><strong>Slow
+mornings.</strong><em>View menu ↗</em>
+<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="107" fill="#d7b084"/><circle cx="120" cy="117" r="105" fill="#fff5da"/><circle cx="120" cy="117" r="91" fill="none" stroke="#ead2af"/><g transform="rotate(35 120 120)"><rect x="172" y="103" width="48" height="28" rx="13" fill="none" stroke="#efdbbc" stroke-width="13"/><circle cx="120" cy="120" r="79" fill="#b07851"/><circle cx="120" cy="116" r="73" fill="#904624" stroke="#fffdf3" stroke-width="10"/><circle cx="120" cy="116" r="66" fill="#be7137"/><path transform="translate(120 121) scale(1)" d="M0 49Q-82 -9 -37 -26Q-15 -32 0 -4Q15 -32 37 -26Q82 -9 0 49" fill="#fff3d3" stroke="#be7137" stroke-width="5"/><path transform="translate(120 111) scale(0.79)" d="M0 49Q-82 -9 -37 -26Q-15 -32 0 -4Q15 -32 37 -26Q82 -9 0 49" fill="#fff3d3" stroke="#be7137" stroke-width="5"/><path transform="translate(120 101) scale(0.5800000000000001)" d="M0 49Q-82 -9 -37 -26Q-15 -32 0 -4Q15 -32 37 -26Q82 -9 0 49" fill="#fff3d3" stroke="#be7137" stroke-width="5"/><path transform="translate(120 91) scale(0.37)" d="M0 49Q-82 -9 -37 -26Q-15 -32 0 -4Q15 -32 37 -26Q82 -9 0 49" fill="#fff3d3" stroke="#be7137" stroke-width="5"/><path d="M120 72Q112 117 120 168Q128 117 120 72" fill="#fff3d3"/></g></svg>
+<svg hidden viewBox="0 0 240 240"><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(0 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(7.8 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(15.6 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(23.4 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(31.2 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(39 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(46.8 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(54.6 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(62.4 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(70.2 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(78 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(85.8 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(93.6 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(101.39999999999999 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(109.2 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(117 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(124.8 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(132.6 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(140.4 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(148.2 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(156 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(163.79999999999998 120 120)" stroke="#34216d" stroke-width="3" fill="none"/><ellipse cx="120" cy="120" rx="106" ry="49" transform="rotate(171.6 120 120)" stroke="#34216d" stroke-width="3" fill="none"/></svg>
+<svg hidden viewBox="0 0 240 240"><g transform="rotate(26 120 120)"><rect x="82" width="76" height="240" rx="13" fill="#222"/><circle cx="120" cy="120" r="75" fill="#101210" stroke="#777" stroke-width="7"/><path transform="rotate(0 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(30 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(60 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(90 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(120 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(150 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(180 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(210 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(240 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(270 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(300 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path transform="rotate(330 120 120)" d="M120 59v9" stroke="white" stroke-width="3"/><path d="M85 98L120 120L157 90" fill="none" stroke="white" stroke-width="6"/><path d="M120 120L140 173" stroke="#cdf871" stroke-width="3"/></g></svg></div>
+<div id="deal" aria-live="polite"><div><small>Starting price</small><span>Restaurant &amp; Café</span></div><b>₹2,499</b></div>
+<a id="quote" class="btn main" target="_blank" rel="noopener" href="https://wa.me/918220314886?text=Hi%20VK%20Web%20Studio%2C%20please%20quote%20for%20a%20cafe%20website.">Get a quote on WhatsApp ↗</a>
+<div class="fine">Fixed quote before work begins · <a href="#pricing" style="text-decoration:underline">All prices</a></div></div></section>
+<script>
+(()=>{
+addEventListener('DOMContentLoaded',()=>new IntersectionObserver(([entry])=>{
+const chat=document.getElementById('cb');if(chat)chat.style.visibility=entry.isIntersecting&&innerWidth<=850?'hidden':'';
+},{rootMargin:'0px 0px -40px 0px'}).observe(document.getElementById('showcase')));
+const options=[['BEAN & BLOOM','Slow\nmornings.','View menu','#f8e4bc','#572718','Restaurant & Café','₹2,499'],['DESIGN PORTFOLIO','Maya\nRavi.','My projects','#d6cbff','#241449','Student Portfolio','₹799'],['HOUR STUDIO','Keep\ntime.','Shop watches','#d8f987','#182118','E-commerce Website','₹9,999']];
+const box=document.querySelector('#sample'),buttons=document.querySelectorAll('#choices button');
+buttons.forEach((button,i)=>button.onclick=()=>{
+const [brand,title,action,paper,ink,name,cost]=options[i];
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+box.querySelectorAll('svg').forEach((s,j)=>s.toggleAttribute('hidden',i!==j));
+box.style.setProperty('--paper',paper);box.style.setProperty('--type',ink);
+['small','strong','em'].forEach((tag,j)=>box.querySelector(tag).textContent=[brand,title,action+' ↗'][j]);
+document.querySelector('#deal span').textContent=name;document.querySelector('#deal b').textContent=cost;
+document.querySelector('#deal small').textContent=i===1?'Launch offer':'Starting price';
+document.querySelector('#quote').href='https://wa.me/918220314886?text='+encodeURIComponent('Hi VK Web Studio, I’m interested in the '+name+' package ('+cost+'). Could you share what’s included and a quote?');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:280})
+});
+})();
+</script>
 <style>
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:19}
 .ticker{overflow:hidden;transform:rotate(-3deg);width:110%;margin-left:-5%;background:linear-gradient(90deg,var(--a),var(--b));color:#05070a;font:700 20px Sora,sans-serif;padding:12px 0;white-space:nowrap}
@@ -258,7 +317,7 @@ function blast(){const n=$('intro');n.classList.add('boom');
 function play(){if(still)return end();timers.forEach(clearTimeout);const n=$('intro');n.classList.remove('gone','boom');
  n.querySelectorAll('.lt span,p').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''});
  document.documentElement.classList.add('intro');timers=[setTimeout(blast,1700),setTimeout(end,2150)]}
-$('intro').onclick=end;$('rp').onclick=()=>{$('sw').hidden=true;scrollTo({top:0,behavior:'instant'});play()};play();
+$('intro').onclick=end;$('rp').onclick=()=>{$('sw').hidden=true;scrollTo({top:0,behavior:'instant'});play()};if(location.hash)end();else play();
 </script>
 <style>
 #cb{position:fixed;right:18px;bottom:78px;z-index:7;border:0;border-radius:30px;padding:13px 20px;background:linear-gradient(100deg,var(--a),var(--b));color:#050608;font:600 15px Inter,sans-serif;cursor:pointer}
