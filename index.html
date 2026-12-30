@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VK Web Studio | Website Development in Pollachi, Coimbatore</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20aria-hidden%3D%22true%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M50%204L90%2027V73L50%2096L10%2073V27Z%22%20style%3D%22fill%3A%230b0e13%3Bstroke%3A%232f8cff%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M23%2033L37%2068L51%2033%22%20style%3D%22stroke%3A%2322e07a%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M60%2033V68M77%2033L61%2051L77%2068%22%20style%3D%22stroke%3A%232f8cff%22%20stroke-width%3D%229%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="Business website for VK Web Studio, a website development studio. Visitors browse services, projects and prices and get in touch by WhatsApp, phone or email. Dark design with particles that change shape while scrolling.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#050608;--card:rgba(18,22,28,.76);--line:color-mix(in srgb,var(--a) 22%,transparent);--ink:#f2f5f7;--mute:#a3acb5;--a:#22e07a;--b:#2f8cff;--c:#8fd8ff}
+:root[data-t="red"]{--a:#22e07a;--b:#ff3d4f;--c:#ff8a93}
+:root[data-t="gold"]{--a:#e6c15a;--b:#c9972f;--c:#fff0b8}
+:root[data-t="purple"]{--a:#c084fc;--b:#f04fa8;--c:#8fb8ff}
+:root[data-t="fire"]{--a:#ffb020;--b:#ff5a1f;--c:#ff3d6e}
+:root[data-t="ice"]{--a:#4de8ff;--b:#6c7bff;--c:#e8fbff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo,.price{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1060px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:40px;background:rgba(8,10,13,.8);backdrop-filter:blur(14px);z-index:5}
+.logo{font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.1;font-size:15px}.logo small{display:block;font:500 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.mk{width:36px;height:36px;flex:none}.logo b{color:var(--a)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 24px;border-radius:30px;border:1px solid var(--line);font:500 15px Inter,sans-serif;color:var(--ink);background:transparent;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px color-mix(in srgb,var(--b) 40%,transparent)}
+.btn.main{background:linear-gradient(100deg,var(--a),var(--b));color:#050608;border:0;font-weight:600}
+nav .btn{padding:8px 16px;font-size:13px}
+#menu{display:none}
+@media(max-width:760px){#menu{display:block;margin-left:auto;background:none;border:0;color:var(--ink);font-size:22px}nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:#0e1015;padding:20px;border-radius:20px;border:1px solid var(--line)}nav ul.open{display:flex}}
+</style>
+<style>
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050608;cursor:pointer;transition:opacity .5s,visibility .5s}
+#intro.gone{opacity:0;visibility:hidden}
+.lt{display:flex;font:700 clamp(84px,26vw,180px)/1 Sora,system-ui,sans-serif}.lt span{display:block;animation:drop 1.1s both}.lt span:first-child{color:var(--a)}.lt span+span{color:var(--b);animation-delay:.18s}
+#intro p{letter-spacing:.5em;padding-left:.5em;animation:pop .6s .95s both}#intro small{position:absolute;bottom:30px;color:var(--mute)}
+#intro.boom .lt{animation:boom .45s forwards}#intro.boom p,#intro.boom small{opacity:0;animation:none}
+.ring{position:absolute;width:60px;height:60px;border-radius:50%;border:4px solid var(--a);pointer-events:none}
+.spark{position:fixed;left:50%;top:50%;width:9px;height:9px;border-radius:50%;z-index:21;pointer-events:none}
+.intro #home>*{animation-play-state:paused!important}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-25deg)}40%{transform:translateY(0) scale(1.25,.7)}58%{transform:translateY(-70px) scale(.92,1.08)}74%{transform:translateY(0) scale(1.12,.86)}86%{transform:translateY(-20px)}100%{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}70%{transform:scale(1.15)}}
+@keyframes boom{40%{transform:scale(.7)}to{transform:scale(4);opacity:0;filter:blur(14px)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro"><div class="lt"><span><svg class="big" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 4L90 27V73L50 96L10 73V27Z" style="fill:#0b0e13;stroke:var(--b)" stroke-width="4"/><path d="M23 33L37 68L51 33" style="stroke:var(--a)" stroke-width="9"/><path d="M60 33V68M77 33L61 51L77 68" style="stroke:var(--b)" stroke-width="9"/></svg></span></div><p>WEB STUDIO</p><small>Tap to skip</small></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><a class="logo" href="#home"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 4L90 27V73L50 96L10 73V27Z" style="fill:#0b0e13;stroke:var(--b)" stroke-width="4"/><path d="M23 33L37 68L51 33" style="stroke:var(--a)" stroke-width="9"/><path d="M60 33V68M77 33L61 51L77 68" style="stroke:var(--b)" stroke-width="9"/></svg><span>VK Web Studio<small>Ideas to Digital</small></span></a><ul id="links"><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul><button id="menu" aria-label="Menu">☰</button><a class="btn main" href="#contact">Start a project</a></nav>
+<style>
+section{width:min(1060px,calc(100% - 36px));margin:0 auto;padding:100px 0}
+h2{font-size:clamp(28px,5vw,44px);margin-bottom:14px}.lead{color:var(--mute);max-width:560px;margin-bottom:40px}
+.tag{color:var(--a);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(38px,8vw,78px);max-width:850px;text-shadow:0 0 30px #050608}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+#home p{max-width:560px;margin:22px auto 30px;color:#d8dee4;text-shadow:0 0 14px #050608}
+#home>*{animation:in 1.1s cubic-bezier(.2,.7,.2,1) both}#home>:nth-child(2){animation-delay:.15s}#home>:nth-child(3){animation-delay:.35s}#home>:nth-child(4){animation-delay:.55s}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.js .rv{opacity:0;transform:perspective(900px) translateY(70px) rotateX(38deg) scale(.85);transition:opacity .5s,transform .8s cubic-bezier(.3,1.6,.5,1)}.js .rv.on{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}
+.card h3{margin-bottom:10px;font-size:19px}.card p,.card li{color:var(--mute);font-size:15px}
+.hov{transition:border-color .3s,translate .3s}.hov:hover{border-color:var(--b);translate:0 -6px}
+.art{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:16px}
+
+.art [fill="#e6c15a"],.art [fill="#f0d58a"],.art [fill="#d9ad45"]{fill:var(--a)}.art [fill="#fff0b8"],.art [fill="#c9972f"],.art [fill="#b98d2e"],.art [fill="#8a6a1f"]{fill:var(--b)}.art [stroke="#e6c15a"],.art [stroke="#d9ad45"],.art [stroke="#f0d58a"]{stroke:var(--a)}.art [stroke="#b98d2e"],.art [stroke="#c9972f"],.art [stroke="#fff0b8"]{stroke:var(--b)}
+#tb{position:fixed;left:18px;bottom:18px;z-index:6;padding:12px 16px;font-size:13px;background:var(--card);border-color:var(--a)}
+#sw{position:fixed;left:18px;bottom:76px;z-index:9;display:grid;grid-template-columns:repeat(3,44px);gap:10px;padding:14px;background:#0f1217;border:1px solid var(--line);border-radius:18px}#sw[hidden]{display:none}
+#sw [data-th]{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer}#sw [aria-pressed=true]{border-color:#fff}#rp{grid-column:1/-1;background:none;border:0;color:var(--ink);font:500 13px Inter,sans-serif;padding:6px;cursor:pointer}
+.big{width:clamp(150px,45vw,260px);height:auto;filter:drop-shadow(0 0 30px var(--a))}.fm{width:64px;height:64px;margin-bottom:8px}.ftag{color:var(--ink);font:600 16px Sora,sans-serif}
+.ico{font-size:26px;color:var(--a);margin-bottom:12px}
+</style>
+<section id="home"><div class="tag">Pollachi, Coimbatore · Serving all of India</div><h1>From Ideas to <span>Digital Experiences.</span></h1><p>Affordable, custom and responsive websites for students, professionals, entrepreneurs, startups and businesses.</p><div class="row"><a class="btn main" href="https://wa.me/918220314886?text=Hi%20VK%20Web%20Studio%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="#work">See our work</a></div></section>
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:19}
+.ticker{overflow:hidden;transform:rotate(-3deg);width:110%;margin-left:-5%;background:linear-gradient(90deg,var(--a),var(--b));color:#05070a;font:700 20px Sora,sans-serif;padding:12px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 18s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.stage{height:280px;display:flex;align-items:center;justify-content:center;perspective:700px;margin-top:40px}
+.cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;animation:cube 12s linear infinite}
+.cube b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 30px Sora,sans-serif;border:2px solid var(--a);background:color-mix(in srgb,var(--b) 16%,transparent);box-shadow:inset 0 0 28px color-mix(in srgb,var(--a) 45%,transparent),0 0 18px color-mix(in srgb,var(--b) 40%,transparent)}
+.cube b:nth-child(1){transform:rotateY(0) translateZ(65px)}.cube b:nth-child(2){transform:rotateY(90deg) translateZ(65px)}.cube b:nth-child(3){transform:rotateY(180deg) translateZ(65px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(65px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(65px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(65px)}
+@keyframes cube{from{transform:rotateX(-20deg) rotateY(0)}50%{transform:rotateX(25deg) rotateY(180deg)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+h2{background:linear-gradient(100deg,var(--ink) 40%,var(--a),var(--b),var(--ink) 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+</style>
+<div id="prog"></div>
+<div style="overflow:hidden;padding:28px 0"><div class="ticker" aria-hidden="true"><div>WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ WEBSITES ✦ PORTFOLIOS ✦ ONLINE STORES ✦ WEB APPS ✦ </div></div></div>
+<div class="stage" aria-hidden="true"><div class="cube"><b>WEB</b><b>APPS</b><b>UI</b><b>AI</b><b>SEO</b><b>VK</b></div></div>
+<section id="services"><div class="tag">Services</div><h2>What we build</h2><p class="lead">Every site is designed around what you need it to do.</p><div class="grid">
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#e6c15a" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><circle cx="112" cy="76" r="22" fill="#e6c15a"/><rect x="146" y="60" width="82" height="9" rx="4" fill="#f2f5f7"/><rect x="146" y="77" width="62" height="7" rx="4" fill="#ffffff26"/><rect x="146" y="91" width="72" height="7" rx="4" fill="#ffffff26"/></svg><div class="ico">◈</div><h3>Portfolio websites</h3><p>For students and professionals who want to show their skills, projects and resume.</p></div>
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#fff0b8" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><rect x="84" y="48" width="152" height="30" rx="4" fill="#fff0b8"/><rect x="84" y="88" width="46" height="34" rx="4" fill="#ffffff26"/><rect x="137" y="88" width="46" height="34" rx="4" fill="#ffffff26"/><rect x="190" y="88" width="46" height="34" rx="4" fill="#ffffff26"/></svg><div class="ico">▣</div><h3>Business websites</h3><p>Present your services, location and contact options clearly, on every screen.</p></div>
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#c9972f" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><rect x="105" y="52" width="110" height="11" rx="4" fill="#f2f5f7"/><rect x="120" y="71" width="80" height="6" rx="4" fill="#ffffff26"/><rect x="128" y="92" width="64" height="22" rx="4" fill="#c9972f"/></svg><div class="ico">◎</div><h3>Landing pages</h3><p>One focused page to launch a product, event or offer and collect enquiries.</p></div>
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#f0d58a" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><rect x="84" y="48" width="46" height="46" rx="4" fill="#ffffff26"/><rect x="84" y="100" width="30" height="6" rx="4" fill="#f2f5f7"/><rect x="84" y="112" width="46" height="12" rx="4" fill="#f0d58a"/><rect x="137" y="48" width="46" height="46" rx="4" fill="#ffffff26"/><rect x="137" y="100" width="30" height="6" rx="4" fill="#f2f5f7"/><rect x="137" y="112" width="46" height="12" rx="4" fill="#f0d58a"/><rect x="190" y="48" width="46" height="46" rx="4" fill="#ffffff26"/><rect x="190" y="100" width="30" height="6" rx="4" fill="#f2f5f7"/><rect x="190" y="112" width="46" height="12" rx="4" fill="#f0d58a"/></svg><div class="ico">⬡</div><h3>Online stores</h3><p>Product catalogue with WhatsApp ordering or payment gateway integration.</p></div>
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#d9ad45" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><path d="M108 108L134 66L160 92L188 52L214 80" fill="none" stroke="#d9ad45" stroke-width="4"/><circle cx="108" cy="108" r="7" fill="#f2f5f7"/><circle cx="134" cy="66" r="7" fill="#f2f5f7"/><circle cx="160" cy="92" r="7" fill="#f2f5f7"/><circle cx="188" cy="52" r="7" fill="#f2f5f7"/><circle cx="214" cy="80" r="7" fill="#f2f5f7"/></svg><div class="ico">✦</div><h3>AI-powered web apps</h3><p>Custom tools with AI features built into the experience.</p></div>
+<div class="card hov rv"><svg class="art" viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0f1217"/><circle cx="260" cy="20" r="90" fill="#b98d2e" opacity=".18"/><circle cx="40" cy="160" r="70" fill="#c9972f" opacity=".16"/><rect x="70" y="22" width="180" height="112" rx="10" fill="#181d25" stroke="#ffffff22"/><circle cx="84" cy="34" r="3" fill="#8a6a1f"/><circle cx="95" cy="34" r="3" fill="#fff0b8"/><circle cx="106" cy="34" r="3" fill="#e6c15a"/><path d="M135 80a26 26 0 0 1 46-16M185 80a26 26 0 0 1-46 16" fill="none" stroke="#b98d2e" stroke-width="7" stroke-linecap="round"/><path d="M186 50v18h-18zM134 110V92h18z" fill="#b98d2e"/></svg><div class="ico">↻</div><h3>Redesign and care</h3><p>Refresh an old site, fix mobile layout problems and keep content up to date.</p></div></div></section>
+<style>
+.mock{margin:0 auto 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0d11;transition:max-width .5s;max-width:100%}
+.mock.phone{max-width:190px;border-radius:24px}
+.bar{display:flex;gap:5px;padding:9px 12px;background:#161a21}.bar i{width:8px;height:8px;border-radius:50%;background:#465060}
+.scr{height:180px;padding:16px;display:flex;flex-direction:column;gap:9px;background:radial-gradient(circle at 80% 0,var(--g),transparent 65%)}
+.scr strong{font:700 20px Sora,sans-serif}.scr small{color:var(--mute)}
+.scr div{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px;margin-top:auto}.scr span{height:52px;border-radius:9px;background:rgba(255,255,255,.09);transition:.3s}.mock:hover span{background:var(--g)}
+.visit{margin-top:16px;padding:8px 18px}
+#work .mock{background:linear-gradient(140deg,var(--g),#0b0d14 85%);border:0;padding:22px 22px 0;border-radius:18px}#work .mock .bar{border-radius:10px 10px 0 0;background:#232634}
+#work .scr{height:170px;flex-direction:row;align-items:center;justify-content:space-between;background:radial-gradient(circle at 80% 50%,color-mix(in srgb,var(--g) 75%,transparent),#0a0b12 62%)}
+.tx strong{display:block;font:700 19px Sora,sans-serif}.tx small{display:block;margin:6px 0 14px;color:#e5e7eb;font-size:12px}.tx em{display:block;width:56px;height:8px;border-radius:8px;background:#fff}
+.pa{width:110px;height:110px;flex:none;filter:drop-shadow(0 0 14px var(--g))}
+#work .mock.phone{padding:10px 10px 0}#work .phone .scr{flex-direction:column;justify-content:center;gap:8px;height:240px;text-align:center}.phone .pa{width:90px;height:90px}.phone .tx em{margin:auto}
+.fl{animation:fl 3.5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-9px) rotate(3deg)}}
+.sp{animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.wv rect{transform-origin:50% 50%;transform-box:fill-box;animation:wv 1.1s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(.3)}}
+.ch path,.tick{stroke-dasharray:100;animation:dr 3s ease-in-out infinite}@keyframes dr{0%{stroke-dashoffset:100}45%,100%{stroke-dashoffset:0}}
+.tg{display:flex;gap:8px;margin-bottom:24px}.tg button{padding:7px 18px}.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<section id="work"><div class="tag">Our work</div><h2>Projects we've built</h2><p class="lead">Switch between desktop and mobile previews. Previews are artwork; tap Visit site to see the real thing.</p><div class="tg"><button class="btn" data-v="" aria-pressed="true">Desktop</button><button class="btn" data-v="phone" aria-pressed="false">Mobile</button></div><div class="grid">
+<article class="card hov rv"><div class="mock" style="--g:#c4204a"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="tx"><strong>Vivin Karthik</strong><small>Designer &amp; developer</small><em></em></div><svg class="pa fl" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 24H112L60 108Z" fill="#ff3358"/><path d="M40 26H82L61 62Z" fill="#ff8296"/></svg></div></div><h3>Vivin Karthik Portfolio</h3><p>A developer portfolio showcasing Android and web projects, research, skills and contact options.</p><a class="btn visit" href="https://vivin-crimson-spotlight.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a></article>
+<article class="card hov rv"><div class="mock" style="--g:#0f9b72"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="tx"><strong>FinanceSim</strong><small>Play. Learn. Balance.</small><em></em></div><svg class="pa ch" viewBox="0 0 120 120" aria-hidden="true"><g fill="#34d399" opacity=".45"><rect x="14" y="76" width="16" height="30"/><rect x="40" y="60" width="16" height="46"/><rect x="66" y="68" width="16" height="38"/><rect x="92" y="40" width="16" height="66"/></g><path d="M12 68L46 40L72 52L108 14" fill="none" stroke="#d1fae5" stroke-width="5" pathLength="100"/></svg></div></div><h3>FinanceSim Academy</h3><p>Playable accounting missions, a business simulator and daily challenges using virtual money.</p><a class="btn visit" href="https://financesim-vivin.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a></article>
+<article class="card hov rv"><div class="mock" style="--g:#0891a8"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="tx"><strong>FLINT</strong><small>Personal AI workspace</small><em></em></div><svg class="pa sp" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#7df3ee" stroke-width=".8"><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(0 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(15 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(30 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(45 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(75 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(90 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(105 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(120 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(135 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(150 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(165 60 60)"/></g></svg></div></div><h3>FLINT AI</h3><p>The page for an Android workspace with notes, tasks, a focus timer and optional AI chat.</p><a class="btn visit" href="https://flint-ai-vivin.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a></article>
+<article class="card hov rv"><div class="mock" style="--g:#1d5cf0"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="tx"><strong>BankPrep</strong><small>Practice for bank exams</small><em></em></div><svg class="pa fl" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="14" width="76" height="92" rx="8" fill="#eef4ff"/><path d="M34 34H86M34 49H72M34 64H82" stroke="#2f62e8" stroke-width="7"/><path class="tick" d="M46 86L57 96L76 76" fill="none" stroke="#10b981" stroke-width="8" pathLength="100"/></svg></div></div><h3>BankPrep Studio</h3><p>The page for a banking exam study app with roadmaps, lessons and timed practice.</p><a class="btn visit" href="https://bankprep-vivin.vercel.app/#exams" target="_blank" rel="noopener">Visit site ↗</a></article>
+<article class="card hov rv"><div class="mock" style="--g:#8b35d9"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="tx"><strong>ARIA</strong><small>Your sound. Your space.</small><em></em></div><svg class="pa wv" viewBox="0 0 120 120" aria-hidden="true"><g fill="#fff"><rect x="6" y="53.0" width="3" height="14" rx="1.5" style="animation-delay:-0.00s"/><rect x="13" y="39.0" width="3" height="42" rx="1.5" style="animation-delay:-0.11s"/><rect x="20" y="27.0" width="3" height="66" rx="1.5" style="animation-delay:-0.22s"/><rect x="27" y="45.0" width="3" height="30" rx="1.5" style="animation-delay:-0.33s"/><rect x="34" y="20.0" width="3" height="80" rx="1.5" style="animation-delay:-0.44s"/><rect x="41" y="49.0" width="3" height="22" rx="1.5" style="animation-delay:-0.55s"/><rect x="48" y="31.0" width="3" height="58" rx="1.5" style="animation-delay:-0.66s"/><rect x="55" y="14.0" width="3" height="92" rx="1.5" style="animation-delay:-0.77s"/><rect x="62" y="41.0" width="3" height="38" rx="1.5" style="animation-delay:-0.88s"/><rect x="69" y="25.0" width="3" height="70" rx="1.5" style="animation-delay:-0.99s"/><rect x="76" y="47.0" width="3" height="26" rx="1.5" style="animation-delay:-1.10s"/><rect x="83" y="34.0" width="3" height="52" rx="1.5" style="animation-delay:-1.21s"/><rect x="90" y="17.0" width="3" height="86" rx="1.5" style="animation-delay:-1.32s"/><rect x="97" y="43.0" width="3" height="34" rx="1.5" style="animation-delay:-1.43s"/><rect x="104" y="29.0" width="3" height="62" rx="1.5" style="animation-delay:-1.54s"/><rect x="111" y="51.0" width="3" height="18" rx="1.5" style="animation-delay:-1.65s"/></g></svg></div></div><h3>ARIA Music</h3><p>The page for an Android music player with playlists, gapless playback and an equalizer.</p><a class="btn visit" href="https://aria-vivin.netlify.app/" target="_blank" rel="noopener">Visit site ↗</a></article></div></section>
+<style>
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:"0" counter(s);font:700 30px Sora,sans-serif;color:var(--b)}
+.price{font-size:34px;font-weight:700;margin:6px 0 14px}.price small{font:400 13px Inter,sans-serif;color:var(--mute);display:block}
+.card ul{list-style:none;margin-bottom:22px}.card li{padding:5px 0}.card li::before{content:"✓ ";color:var(--a)}
+.best{border-color:var(--a);box-shadow:0 0 40px color-mix(in srgb,var(--a) 20%,transparent)}
+.tw{padding:6px 14px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--a);font-size:11px;text-transform:uppercase;letter-spacing:.06em}th,td{padding:12px 5px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}th+th,td+td{text-align:right}td:last-child{font-weight:600}td s{color:var(--mute)}td a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--b)}
+.sub{margin:36px 0 16px;font-size:22px}.pc{display:flex;flex-direction:column;align-items:flex-start}.pc .price{margin-top:auto;padding-top:8px}.price s{opacity:.7}
+.ad{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}.ad:last-child{border:0}.ad b{color:var(--ink);text-align:right}
+</style>
+<section id="process"><div class="tag">Process</div><h2>How it works</h2><div class="grid steps"><div class="card rv"><h3>Discuss</h3><p>Share your goal, content and budget.</p></div><div class="card rv"><h3>Design</h3><p>Review the layout and request changes.</p></div><div class="card rv"><h3>Build</h3><p>We develop and test on mobile and desktop.</p></div><div class="card rv"><h3>Launch</h3><p>Your site goes live and we hand it over.</p></div></div></section>
+<section id="pricing"><div class="tag">Pricing</div><h2>Price list</h2><p class="lead">Tap a package name to enquire. You get a fixed quote before any work begins.</p><h3 class="sub">Portfolio packages</h3><div class="card tw rv"><table><thead><tr><th>Package</th><th>Regular</th><th>Launch offer</th></tr></thead><tbody><tr><td><a href="#contact" data-p="Student Portfolio">Student Portfolio</a></td><td><s>₹999</s></td><td>₹799</td></tr><tr><td><a href="#contact" data-p="Professional Portfolio">Professional Portfolio</a></td><td><s>₹1,999</s></td><td>₹1,499</td></tr><tr><td><a href="#contact" data-p="Premium Animated Portfolio">Premium Animated Portfolio</a></td><td><s>₹3,499</s></td><td>₹2,499</td></tr><tr><td><a href="#contact" data-p="Ultimate Interactive Portfolio">Ultimate Interactive Portfolio</a></td><td>₹5,999+</td><td>Custom quote</td></tr></tbody></table></div><h3 class="sub">Business websites</h3><div class="card tw rv"><table><thead><tr><th>Website type</th><th>Starting price</th></tr></thead><tbody><tr><td><a href="#contact" data-p="Digital Visiting Card">Digital Visiting Card</a></td><td>₹799</td></tr><tr><td><a href="#contact" data-p="Event Registration">Event Registration</a></td><td>₹1,499</td></tr><tr><td><a href="#contact" data-p="Restaurant &amp; Café">Restaurant &amp; Café</a></td><td>₹2,499</td></tr><tr><td><a href="#contact" data-p="Small Business">Small Business</a></td><td>₹2,999</td></tr><tr><td><a href="#contact" data-p="Salon &amp; Spa">Salon &amp; Spa</a></td><td>₹3,499</td></tr><tr><td><a href="#contact" data-p="Gym &amp; Fitness">Gym &amp; Fitness</a></td><td>₹3,999</td></tr><tr><td><a href="#contact" data-p="School &amp; Institution">School &amp; Institution</a></td><td>₹7,999</td></tr><tr><td><a href="#contact" data-p="E-commerce Website">E-commerce Website</a></td><td>₹9,999</td></tr><tr><td><a href="#contact" data-p="Custom Web Application">Custom Web Application</a></td><td>₹15,000</td></tr></tbody></table></div><h3 class="sub">Additional services</h3><div class="card tw rv"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td>Hosting setup</td><td>₹499</td></tr><tr><td>WhatsApp integration</td><td>₹299</td></tr><tr><td>Google Maps integration</td><td>₹199</td></tr><tr><td>AI chatbot integration</td><td>₹1,999+</td></tr><tr><td>Admin dashboard</td><td>₹2,999+</td></tr><tr><td>Basic SEO</td><td>₹999</td></tr><tr><td>Monthly maintenance</td><td>₹499–₹1,499</td></tr><tr><td>Additional revisions</td><td>₹299+</td></tr><tr><td>Custom domain</td><td>Actual purchase cost</td></tr></tbody></table></div></section>
+<style>
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:500}details p{color:var(--mute);margin-top:8px}
+</style>
+<section id="about"><div class="tag">About</div><h2>Meet the founder</h2><p class="lead"><b style="color:var(--ink)">Vivin Karthik V</b> runs VK Web Studio, an independent studio in Pollachi, Coimbatore. You talk directly to the person building your website.</p>
+<details><summary>Can you work with clients outside Tamil Nadu?</summary><p>Yes. We work with customers across India over WhatsApp, phone and email.</p></details>
+<details><summary>What do I need to provide?</summary><p>Your text, logo and photos if you have them, plus examples of sites you like.</p></details>
+<details><summary>How long does it take?</summary><p>It depends on the scope. You get a delivery date along with your quote.</p></details></section>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ct{display:block;margin-bottom:12px;overflow-wrap:anywhere}.ct b{display:block;color:var(--a);font-size:13px}
+input,select,textarea{width:100%;margin-bottom:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0b0d11;color:var(--ink);font:400 16px Inter,sans-serif}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 18px 100px;border-top:1px solid var(--line)}
+.quick{margin-top:18px;text-align:center}.quick p{margin-bottom:14px}.wabtn{background:#25d366;color:#04200f;border:0;font-weight:600}
+#fab{position:fixed;right:18px;bottom:18px;z-index:6;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:30px;box-shadow:0 8px 30px rgba(37,211,102,.4)}
+</style>
+<section id="contact"><div class="tag">Contact</div><h2>Let's build yours</h2><p class="lead">Fill in the form to open a ready-written message, or reach us directly.</p><div class="two"><div>
+<a class="card hov ct" href="https://wa.me/918220314886" target="_blank" rel="noopener"><b>WhatsApp</b>+91 82203 14886</a><a class="card hov ct" href="tel:+918220314886"><b>Call</b>+91 82203 14886</a><a class="card hov ct" href="mailto:vivinvk19@gmail.com"><b>Email</b>vivinvk19@gmail.com</a></div>
+<form class="card" id="f" onsubmit="return false"><input id="n" placeholder="Your name" aria-label="Your name"><select id="p" aria-label="Package"><option>Not sure yet</option><option>Student Portfolio</option><option>Professional Portfolio</option><option>Premium Animated Portfolio</option><option>Ultimate Interactive Portfolio</option><option>Digital Visiting Card</option><option>Event Registration</option><option>Restaurant &amp; Café</option><option>Small Business</option><option>Salon &amp; Spa</option><option>Gym &amp; Fitness</option><option>School &amp; Institution</option><option>E-commerce Website</option><option>Custom Web Application</option></select><textarea id="m" rows="4" placeholder="Tell us about your website" aria-label="Project details"></textarea><div class="row"><a class="btn main" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="em">Send by email</a></div></form></div>
+<div class="card quick rv"><h3>Message us on WhatsApp</h3><p>Type your message and tap the button. WhatsApp opens with your text ready to send.</p><textarea id="qm" rows="3" placeholder="Type your message here" aria-label="WhatsApp message"></textarea><a class="btn wabtn" id="qw" target="_blank" rel="noopener">Open WhatsApp</a></div></section>
+<footer><svg class="fm" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 4L90 27V73L50 96L10 73V27Z" style="fill:#0b0e13;stroke:var(--b)" stroke-width="4"/><path d="M23 33L37 68L51 33" style="stroke:var(--a)" stroke-width="9"/><path d="M60 33V68M77 33L61 51L77 68" style="stroke:var(--b)" stroke-width="9"/></svg><br><b class="ftag">From Ideas to Digital Experiences.</b><br>© <span id="y"></span> VK Web Studio · Pollachi, Coimbatore, Tamil Nadu</footer>
+<button class="btn" id="tb" type="button" aria-expanded="false">🎨 Colours</button>
+<div id="sw" hidden><button type="button" data-th="blue" aria-label="Blue and green" title="Blue and green" style="background:linear-gradient(135deg,#22e07a 50%,#2f8cff 50%)"></button><button type="button" data-th="red" aria-label="Green and red" title="Green and red" style="background:linear-gradient(135deg,#22e07a 50%,#ff3d4f 50%)"></button><button type="button" data-th="gold" aria-label="Gold" title="Gold" style="background:linear-gradient(135deg,#e6c15a 50%,#c9972f 50%)"></button><button type="button" data-th="purple" aria-label="Purple and pink" title="Purple and pink" style="background:linear-gradient(135deg,#c084fc 50%,#f04fa8 50%)"></button><button type="button" data-th="fire" aria-label="Orange fire" title="Orange fire" style="background:linear-gradient(135deg,#ffb020 50%,#ff5a1f 50%)"></button><button type="button" data-th="ice" aria-label="Ice blue" title="Ice blue" style="background:linear-gradient(135deg,#4de8ff 50%,#6c7bff 50%)"></button><button type="button" id="rp">↻ Replay opening</button></div>
+<a id="fab" href="https://wa.me/918220314886" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const $=i=>document.getElementById(i),all=s=>document.querySelectorAll(s);
+document.documentElement.classList.add('js');$('y').textContent=new Date().getFullYear();
+$('menu').onclick=()=>$('links').classList.toggle('open');
+all('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});all('.rv').forEach(e=>io.observe(e));
+all('.tg button').forEach(b=>b.onclick=()=>{all('.tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));all('.mock').forEach(m=>m.classList.toggle('phone',b.dataset.v==='phone'))});
+function msg(){const t=`Hi VK Web Studio, I'm ${$('n').value||'interested'}. Package: ${$('p').value}. ${$('m').value}`;$('wa').href='https://wa.me/918220314886?text='+encodeURIComponent(t);$('em').href='mailto:vivinvk19@gmail.com?subject=Website%20enquiry&body='+encodeURIComponent(t)}
+$('f').oninput=msg;all('[data-p]').forEach(a=>a.onclick=()=>{$('p').value=a.dataset.p;msg()});
+const hot=window.claude?.hot,boot=d=>{for(const k of['n','p','m','qm'])if(d[k])$(k).value=d[k];msg()};
+hot?.snapshot?.(()=>({n:$('n').value,p:$('p').value,m:$('m').value,qm:$('qm').value}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
+
+// particles morph between shapes as you scroll
+const cv=$('bg'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,N,pts,mx=0,my=0;
+const R=Math.random,T=Math.PI*2;
+const shapes=[
+ (i,u,r)=>{const a=u*T,d=1+(r-.5)*.22+Math.sin(a*6)*.05;return[Math.cos(a)*d,Math.sin(a)*d,(r-.5)*.5]},
+ (i,u,r)=>{const y=u*2.6-1.3,a=y*4+(i%2)*Math.PI;return[Math.cos(a)*.55+(r-.5)*.1,y,Math.sin(a)*.55]},
+ (i,u,r)=>{const c=i%40/39*3.6-1.8,d=Math.floor(i/40)/(N/40)*2-1;return[c,.55+Math.sin(c*2.4+d*3)*.22+d*.35,d]},
+ (i,u,r)=>{const d=.1+Math.sqrt(r)*1.4,a=(i%3)*T/3+d*3.5+u*.7;return[Math.cos(a)*d,Math.sin(a)*d*.42,Math.sin(a)*d*.6]},
+ (i,u,r)=>{const g=Math.ceil(Math.cbrt(N)),f=v=>v/(g-1)*1.7-.85;return[f(i%g),f(Math.floor(i/g)%g),f(Math.floor(i/g/g))]}
+];
+let pal;
+function theme(t){const r=document.documentElement;r.dataset.t=t;const c=getComputedStyle(r),v=n=>c.getPropertyValue(n).trim();pal=[v('--a'),v('--b'),v('--b'),v('--c')];all('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));try{localStorage.setItem('vk-t',t)}catch{}}
+let saved='blue';try{saved=localStorage.getItem('vk-t')||'blue'}catch{}
+theme(saved);$('tb').onclick=()=>{$('sw').hidden=!$('sw').hidden;$('tb').setAttribute('aria-expanded',!$('sw').hidden)};
+all('[data-th]').forEach(b=>b.onclick=()=>{theme(b.dataset.th);if(still)draw(0);else burst(.12)});
+function burst(v){for(const q of pts||[]){const a=R()*T,z=R()*2-1,k=v*(.3+R());q.v=[Math.cos(a)*k,Math.sin(a)*k,z*k]}}
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);const n=W<700?1400:2800;if(n!==N){N=n;pts=Array.from({length:N},(_,i)=>{const u=i/N,r=R(),s=shapes.map(f=>f(i,u,r));return{s,p:[R()*6-3,R()*6-3,R()*4-2],c:Math.floor(u*4)}})}}
+const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],E=[0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7];
+const stars=Array.from({length:110},()=>[R()*2-1,R()*2-1,R()]);
+function spin(p,a,b){const[X,Y,Z]=p,x1=X*Math.cos(a)-Z*Math.sin(a),z1=X*Math.sin(a)+Z*Math.cos(a);return[x1,Y*Math.cos(b)-z1*Math.sin(b),Y*Math.sin(b)+z1*Math.cos(b)]}
+function line(a,b){x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function world(t){
+ const T1=still?0:t/1000,hy=H*.66,cx=W/2-mx*60;x.lineWidth=1;
+ x.strokeStyle=pal[1];
+ for(let i=0;i<14;i++){const z=((i/14+T1*.12+scrollY/2400)%1),y=hy+(H-hy)*z*z;x.globalAlpha=.34*z;line([0,y],[W,y])}
+ for(let i=-10;i<=10;i++){x.globalAlpha=.16;line([cx+i*W*.02,hy],[cx+i*W*.22,H])}
+ x.fillStyle=pal[3];
+ for(const q of stars){const z=1-((q[2]+T1*.09)%1),f=.25/(z+.08),X=W/2+q[0]*W*f,Y=H/2+q[1]*H*f;x.globalAlpha=(1-z)*.55;x.fillRect(X,Y,1.6,1.6)}
+ [[.12,.2,34,0],[.88,.34,24,2],[.16,.8,20,4],[.86,.84,42,1]].forEach(([u,v,r,o])=>{
+  const c=V.map(p=>{const q=spin(p,T1*.5+o,T1*.33+o+scrollY/500),f=4/(4+q[2]);return[W*u+q[0]*r*f+mx*30,H*v+q[1]*r*f+Math.sin(T1+o)*14+my*30]});
+  x.strokeStyle=pal[o%4];x.globalAlpha=.45;for(let i=0;i<E.length;i+=2)line(c[E[i]],c[E[i+1]])});
+}
+function rings(t,S){const T1=still?0:t/1000;
+ for(let k=0;k<3;k++){x.strokeStyle=pal[k];x.globalAlpha=scrollY<H*.6?.32:.13;x.beginPath();
+  for(let i=0;i<=80;i++){const a=i/80*T,r=1.3+k*.14,p=spin([Math.cos(a)*r,Math.sin(a)*r*.32,Math.sin(a)*r],T1*(.25+k*.12)+k*2,.5+k*.7+Math.sin(T1*.3)*.3),f=4/(4+p[2]);x[i?'lineTo':'moveTo'](W/2+p[0]*S*f,H/2+p[1]*S*f)}x.stroke()}
+}
+function draw(t){
+ const max=document.documentElement.scrollHeight-H,k=(max>0?scrollY/max:0)*(shapes.length-1),a=Math.min(Math.floor(k),shapes.length-2),m=Math.min(1,Math.max(0,k-a)),e=m*m*(3-2*m);
+ const ry=still?0:Math.sin(t/4000)*.45+mx*.3,cs=Math.cos(ry),sn=Math.sin(ry),S=Math.min(W*.52,H*.42);
+ x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ world(t);rings(t,S);
+ const dim=scrollY<H*.6?.85:.4;
+ for(const q of pts){
+  for(let j=0;j<3;j++){const g=q.s[a][j]+(q.s[a+1][j]-q.s[a][j])*e;q.p[j]+=(g-q.p[j])*(still?1:.06);if(q.v){q.p[j]+=q.v[j];q.v[j]*=.91}}
+  const X=q.p[0]*cs-q.p[2]*sn,Z=q.p[0]*sn+q.p[2]*cs,f=3/(3+Z);
+  x.globalAlpha=Math.max(.05,Math.min(1,dim*(f-.35)));x.fillStyle=pal[q.c];
+  const z=1.9*f;x.fillRect(W/2+X*S*f,H/2+(q.p[1]+my*.08)*S*f,z,z)}
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();still&&draw(0)});
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+if(still)addEventListener('scroll',()=>draw(0));
+size();requestAnimationFrame(draw);
+
+// 3D tilt and scroll progress
+if(!still){all('.rv').forEach(c=>{const set=e=>{const r=c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width-.5,v=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',u*14+'deg');c.style.setProperty('--rx',-v*14+'deg')},clear=()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')};
+ c.addEventListener('pointermove',set);c.addEventListener('pointerdown',set);['pointerleave','pointerup','pointercancel'].forEach(n=>c.addEventListener(n,clear))})}
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+
+// opening: bounce, blast, reveal
+let timers=[];
+function end(){timers.forEach(clearTimeout);$('intro').classList.add('gone');document.documentElement.classList.remove('intro')}
+function blast(){const n=$('intro');n.classList.add('boom');
+ const ring=document.createElement('i');ring.className='ring';n.append(ring);ring.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(22)',opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>ring.remove();
+ for(let i=0;i<90;i++){const d=document.createElement('i'),a=R()*T,r=120+R()*Math.max(W,H)*.6;d.className='spark';d.style.background=pal[i%4];document.body.append(d);
+  d.animate([{transform:'translate(0,0) scale(1.6)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+90}px) scale(0)`,opacity:.2}],{duration:800+R()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>d.remove()}
+ for(const q of pts)q.p=[0,0,0];burst(.22)}
+function play(){if(still)return end();timers.forEach(clearTimeout);const n=$('intro');n.classList.remove('gone','boom');
+ n.querySelectorAll('.lt span,p').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''});
+ document.documentElement.classList.add('intro');timers=[setTimeout(blast,1700),setTimeout(end,2150)]}
+$('intro').onclick=end;$('rp').onclick=()=>{$('sw').hidden=true;scrollTo({top:0,behavior:'instant'});play()};play();
+</script>
+<style>
+#cb{position:fixed;right:18px;bottom:78px;z-index:7;border:0;border-radius:30px;padding:13px 20px;background:linear-gradient(100deg,var(--a),var(--b));color:#050608;font:600 15px Inter,sans-serif;cursor:pointer}
+#chat{position:fixed;right:12px;bottom:134px;z-index:8;width:min(340px,calc(100% - 24px));height:min(460px,calc(100svh - 160px));display:flex;flex-direction:column;background:#0f1217;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px #000a}
+#chat[hidden]{display:none}#chat header{display:flex;justify-content:space-between;padding:12px 16px;background:#181d25;font-weight:600}#chat button{cursor:pointer;background:none;border:0;color:var(--ink);font:inherit}
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}#log p{padding:9px 13px;border-radius:14px;max-width:88%;background:#222833;white-space:pre-line}#log p.me{align-self:flex-end;background:var(--b);color:#050608}#log a{color:var(--a);text-decoration:underline;align-self:flex-start}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}#chips button{border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px}
+#cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#cf input{margin:0;min-width:0}#chat #cf button{color:var(--a);font-weight:600}
+</style>
+<button id="cb" aria-expanded="false">Chat</button>
+<div id="chat" hidden><header>VK quick assistant<button id="cx" aria-label="Close chat">✕</button></header><div id="log" aria-live="polite"></div>
+<div id="chips"><button>Portfolio price</button><button>Business price</button><button>Add-ons</button><button>Contact</button></div>
+<form id="cf"><input id="ci" placeholder="Type your question" aria-label="Your question" autocomplete="off"><button>Send</button></form></div>
+<script>
+const WA='https://wa.me/918220314886?text=';
+function say(t,me){const e=document.createElement('p');e.textContent=t;if(me)e.className='me';$('log').append(e)}
+const rows=i=>[...all('#pricing table')[i].tBodies[0].rows];
+const list=i=>rows(i).map(r=>r.cells[0].textContent+': '+r.cells[r.cells.length-1].textContent).join('\n');
+function reply(q){const t=q.toLowerCase();
+ if(/portfolio|student/.test(t))return'Portfolio launch offers:\n'+list(0);
+ if(/add.?on|hosting|seo|maintenance|domain|map|chatbot|dashboard|revision|integrat/.test(t))return'Additional services:\n'+list(2);
+ const r=[...rows(1)].find(r=>r.cells[0].textContent.toLowerCase().split(/[^a-zé-]+/).some(w=>w.length>2&&!['website','web','custom','small','business'].includes(w)&&t.includes(w)));
+ if(r)return r.cells[0].textContent+' starts at '+r.cells[1].textContent+'.';
+ if(/business|price|cost|rate|how much/.test(t))return'Business websites, starting prices:\n'+list(1);
+ if(/contact|phone|call|email|whatsapp|number/.test(t))return'Call or WhatsApp +91 82203 14886, or email vivinvk19@gmail.com.';
+ if(/where|location|address/.test(t))return'We are in Pollachi, Coimbatore, and work with clients across India.';
+ if(/^(hi|hello|hey|vanakkam)\b/.test(t))return'Hello! Ask me about prices, add-ons or how to contact us.';
+ return null}
+function ask(q){say(q,true);const r=reply(q);say(r||'I don\'t have an answer for that. Send it to us on WhatsApp:');
+ if(!r){const a=document.createElement('a');a.href=WA+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent='Send on WhatsApp ↗';$('log').append(a)}
+ $('log').scrollTop=$('log').scrollHeight}
+function toggle(o){$('chat').hidden=!o;$('cb').setAttribute('aria-expanded',o);if(o&&!$('log').children.length)say('Hi! I can answer quick questions about prices and contact details.')}
+$('cb').onclick=()=>toggle($('chat').hidden);$('cx').onclick=()=>toggle(false);
+$('cf').onsubmit=e=>{e.preventDefault();const q=$('ci').value.trim();if(q){ask(q);$('ci').value=''}};
+all('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+function quick(){const t=$('qm').value.trim()||'Hi VK Web Studio, I would like a website.';$('qw').href=$('fab').href=WA+encodeURIComponent(t)}
+$('qm').oninput=quick;quick();
+</script>
+</body>
+</html>
